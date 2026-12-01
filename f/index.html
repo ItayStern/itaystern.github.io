@@ -16,11 +16,20 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+<script>
+  // A phone without the game goes straight to its store, as /app/ does (Itay, 2026-12-01); with
+  // the game the link opens the game itself and this never runs. ?view stays, to look at it.
+  (function () {
+    if (/[?&]view/.test(location.search)) return;
+    var ua = navigator.userAgent || '';
+    var apple = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+    if (apple) location.replace('https://apps.apple.com/il/app/id6821943662');
+    else if (/Android/i.test(ua)) location.replace('https://play.google.com/store/apps/details?id=com.itaystern.quotermobile');
+  })();
+</script>
 <style>
-  /* A friend's invite, in the look of /app/ (the game's loading screen on top). With the game
-     installed the link opens the game itself and this page is never seen; without it, this
-     page says how to get the game and come back to the invite. It stays on the page (no
-     redirect to a store): the second step matters here. */
+  /* A friend's invite, in the look of /app/ (the game's loading screen on top), seen on a
+     computer (a phone goes to its store) or with ?view. */
   :root { --floor: #110928; --card: #1E1446; --line: rgba(255, 255, 255, 0.12); --text: #FFFFFF; --muted: rgba(255, 255, 255, 0.74); --gold: #FFC83D; --ink: #2A2150; --primary: #6731DC; --primary-deep: #4B1FA8; }
   * { box-sizing: border-box; }
   html, body { margin: 0; background: var(--floor); }
