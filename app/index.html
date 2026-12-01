@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>מי אמר? משחק הטריוויה על ציטוטים</title>
+<meta name="description" content="מופיע ציטוט, ואתם מנחשים מי אמר אותו. ציטוט יומי, דו-קרב נגד חברים וזירות. בחינם לאייפון ולאנדרואיד.">
+<meta property="og:title" content="מי אמר? משחק הטריוויה על ציטוטים">
+<meta property="og:description" content="מופיע ציטוט, ואתם מנחשים מי אמר אותו. בחינם לאייפון ולאנדרואיד.">
+<meta property="og:image" content="https://itaystern.github.io/f/icon.png">
+<meta property="og:url" content="https://itaystern.github.io/app/">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#110928">
+<link rel="icon" href="/f/icon.png">
+<link rel="preload" as="image" href="/app/hero.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+<script>
+  // One link for everyone (2026-12-01): a phone goes straight to its own store, a computer
+  // stays on this page with both. Shared from the game's results, quotes and summaries.
+  (function () {
+    var APPLE = 'https://apps.apple.com/il/app/id6821943662';
+    var GOOGLE = 'https://play.google.com/store/apps/details?id=com.itaystern.quotermobile';
+    var ua = navigator.userAgent || '';
+    // An iPad asks as a Mac: a Mac with a touch screen is one.
+    var apple = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+    var android = /Android/i.test(ua);
+    if (apple) location.replace(APPLE);
+    else if (android) location.replace(GOOGLE);
+  })();
+</script>
+<style>
+  /* The game's loading screen on top (the stage lights, the title, Citi, Herzl and Shakespeare),
+     its dark floor running on into the page under it. */
+  :root { --floor: #110928; --text: #FFFFFF; --muted: rgba(255, 255, 255, 0.74); --gold: #FFC83D; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--floor); }
+  body {
+    min-height: 100vh; color: var(--text);
+    font-family: 'Rubik', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+    display: flex; justify-content: center;
+  }
+  main { width: 100%; max-width: 440px; text-align: center; padding-bottom: 36px; }
+  .hero { position: relative; }
+  .hero img { display: block; width: 100%; height: auto; }
+  /* The picture's edges melt into the floor, so it reads as the page's own stage. */
+  .hero::after {
+    content: ''; position: absolute; inset: 0; pointer-events: none;
+    background:
+      linear-gradient(to bottom, rgba(17, 9, 40, 0) 70%, var(--floor) 100%),
+      linear-gradient(to right, var(--floor) 0, rgba(17, 9, 40, 0) 6%, rgba(17, 9, 40, 0) 94%, var(--floor) 100%);
+  }
+  .copy { position: relative; margin-top: -54px; padding: 0 20px; }
+  .lede { font-size: 18px; line-height: 1.5; margin: 0 0 6px; font-weight: 500; }
+  .sub { color: var(--muted); font-size: 15px; line-height: 1.5; margin: 0 0 26px; }
+  .sub b { color: var(--gold); font-weight: 700; }
+  .stores { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+  .stores a { display: block; line-height: 0; border-radius: 10px; transition: transform 0.12s; }
+  .stores a:hover { transform: translateY(-2px); }
+  .stores a:active { transform: translateY(1px); }
+  .stores img { height: 56px; width: auto; }
+  .free { color: var(--muted); font-size: 14px; margin: 18px 0 0; }
+  footer { margin-top: 26px; font-size: 13px; color: var(--muted); }
+  footer a { color: var(--muted); }
+  /* On a computer, the two side by side. */
+  @media (min-width: 720px) {
+    main { max-width: 560px; }
+    .hero { width: fit-content; margin: 0 auto; }
+    .hero img { width: auto; max-height: 64vh; }
+    .copy { margin-top: -40px; }
+    .stores { flex-direction: row; justify-content: center; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <div class="hero"><img src="/app/hero.jpg" alt="מי אמר? הרצל ושייקספיר על הבמה, וסיטי, הבועה של המשחק" width="840" height="1253"></div>
+  <div class="copy">
+    <p class="lede">מופיע ציטוט, ואתם מנחשים מי אמר אותו.</p>
+    <p class="sub"><b>ציטוט יומי</b>, <b>דו-קרב</b> נגד חברים, ו<b>זירות</b> לטפס בהן.</p>
+    <div class="stores">
+      <a href="https://apps.apple.com/il/app/id6821943662" aria-label="להורדה ב-App Store"><img src="/app/app-store.svg" alt="Download on the App Store"></a>
+      <a href="https://play.google.com/store/apps/details?id=com.itaystern.quotermobile" aria-label="להורדה ב-Google Play"><img src="/app/google-play.png" alt="Get it on Google Play"></a>
+    </div>
+    <p class="free">בחינם, לאייפון ולאנדרואיד</p>
+    <footer><a href="/mi-amar-legal/">על המשחק</a></footer>
+  </div>
+</main>
+</body>
+</html>
