@@ -26,6 +26,8 @@
     // An iPad asks as a Mac: a Mac with a touch screen is one.
     var apple = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
     var android = /Android/i.test(ua);
+    // ?view: stay on the page, on a phone too (to look at it).
+    if (/[?&]view/.test(location.search)) return;
     if (apple) location.replace(APPLE);
     else if (android) location.replace(GOOGLE);
   })();
