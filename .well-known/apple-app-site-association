@@ -4,7 +4,9 @@
       {
         "appIDs": ["MPK773Q3Q2.com.itaystern.quotermobile"],
         "components": [
-          { "/": "/f/*", "comment": "Friend invites in Mi Amar?" }
+          { "/": "/f/*", "comment": "Friend invites in Mi Amar?" },
+          { "/": "/app/*", "?": { "view": "*" }, "exclude": true, "comment": "?view stays on the web page" },
+          { "/": "/app/*", "comment": "The game's shared link (from 1.6.0, the minimum since 2026-12-18)" }
         ]
       }
     ]
