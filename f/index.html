@@ -24,8 +24,17 @@
     var ua = navigator.userAgent || '';
     var apple = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
     if (apple) location.replace('https://apps.apple.com/il/app/id6821943662');
-    else if (/Android/i.test(ua)) location.replace('https://play.google.com/store/apps/details?id=com.itaystern.quotermobile');
+    else if (/Android/i.test(ua)) location.replace(playLink());
   })();
+  // Google Play keeps the invite's code through the install and hands it to the game on its first
+  // start (Play's install referrer; the game reads it from 1.7.0), so a friend who installs from
+  // the link still gets the invite (Itay, 2026-12-18).
+  function playLink() {
+    var base = 'https://play.google.com/store/apps/details?id=com.itaystern.quotermobile';
+    var raw = new URLSearchParams(location.search).get('c') || location.hash.replace(/^#/, '') || '';
+    var code = raw.trim().toUpperCase();
+    return /^[A-HJKMNP-Z2-9]{6}$/.test(code) ? base + '&referrer=' + encodeURIComponent('c=' + code) : base;
+  }
 </script>
 <style>
   /* A friend's invite, in the look of /app/ (the game's loading screen on top), seen on a
@@ -99,6 +108,8 @@
     var code = raw.trim().toUpperCase();
     if (!/^[A-HJKMNP-Z2-9]{6}$/.test(code)) return;
     document.getElementById('open').href = 'quotermobile://f?c=' + code;
+    var play = document.querySelector('a[href^="https://play.google.com/"]');
+    if (play) play.href = playLink();
   })();
 </script>
 </body>
